@@ -344,3 +344,12 @@ footer :focus-visible { outline-color: #f8b985 }
   h1, h2, h3 { break-after: avoid }
   .chart, .sheet { print-color-adjust: exact }
 }
+/* Show panel C, row I of both published figures. Open each for all comparisons. */
+.cuboid-maps { width: min(100%, 23rem); justify-self: center }
+.map-heading { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); margin-bottom: .5rem; font-size: .93rem }
+.map-heading a { display: inline-flex; align-items: center; min-height: 44px }
+.cuboid-maps .plate + .map-heading { margin-top: 1.1rem }
+.map-pair { display: block; position: relative; overflow: hidden; width: 85%; aspect-ratio: 2 }
+.map-pair img { position: absolute; max-width: none; max-height: none; width: 390.625%; top: -71.875%; left: -196.09375% }
+.cuboid-maps .plate:last-of-type img { left: -195.3125% }
+.cuboid-maps figcaption { margin-top: 1.2rem }

@@ -3,16 +3,29 @@
   paper: morphvq
   title: Measuring shape across an entire bone
   text: >-
-    I developed morphVQ to quantify shape variation across the entire 3D surface of a bone without requiring researchers to select landmarks by hand. We used it to compare 33 mouse upper arm bones, including the smooth shafts where few landmarks stand out. We also mapped shape differences in primate foot bones.
-  figure:
-    file: mouse-humeri.png
-    width: 600
-    height: 490
-    alt: Two pairs of mouse upper arm bones with corresponding regions in matching colors, before and after refinement.
-    caption: "Each column shows a pair of mouse humeri. Matching colors show corresponding regions before refinement (top) and after (bottom). Black marks indicate gaps in coverage. Thomas et al. (2023), PLOS Computational Biology, Figure 5, CC BY."
+    When we choose anatomical landmarks, we decide in advance which parts of a bone to measure. What if the most informative differences lie between those points?
+  paragraphs:
+    - >-
+      I developed <strong>morphVQ</strong> to quantify shape variation across the entire 3D surface of a bone. A neural network learns geometric features from each surface. We use those features to estimate functional maps between bones, then refine the maps across the collection to identify corresponding regions.
+    - >-
+      From these maps, we derive two shape difference operators. The <strong>area-based operator</strong> measures local changes in surface area. The <strong>conformal operator</strong> measures changes in angles along the surface. The distinction matters because a patch can stretch in one direction and narrow in another without changing its area.
+    - >-
+      For statistical comparisons, these measurements serve as whole-surface shape variables in place of the Procrustes-aligned landmark coordinates used in traditional geometric morphometrics.
+    - >-
+      In a study of 102 cuboids from humans and other apes, we mapped where shape varied most between groups. We found the same regions as in our landmark-based analyses without having to select them in advance.
+  maps:
+    - label: Surface area
+      number: 8
+      full: morphvq-distinctiveness-full.png
+      alt: In both cuboids, the area map highlights the upper edge and a small patch at the lower tip.
+      caption: The darkest regions show where local surface area varies most between groups.
+    - label: Surface angles
+      number: 9
+      full: morphvq-conformal-full.png
+      alt: The angle map highlights the upper edge of each cuboid, with less emphasis on the lower tip.
+      caption: The darkest regions show where angles along the surface vary most between groups.
   links:
-    - [Compare two bones, /assets/docs/projects/correspondence_and_landmarks.html]
-    - [Figure 5, https://doi.org/10.1371/journal.pcbi.1009061.g005]
+    - [Compare bones, /assets/docs/projects/correspondence_and_landmarks.html]
     - [Code, https://github.com/oothomas/morphVQ]
     - [Data, https://doi.org/10.5061/dryad.bvq83bkcr]
 

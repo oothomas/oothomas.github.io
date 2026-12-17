@@ -11,6 +11,7 @@
       {% endif %}
       <h3>{{ project.title }}</h3>
       <p>{{ project.text }}</p>
+      {% for paragraph in project.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
       {% if project.validation %}<p>{{ project.validation }}</p>{% endif %}
       {% if project.id == "cuboid" %}
         <details>
@@ -30,7 +31,9 @@
         {% endfor %}
       </div>
     </div>
-    {% if fig %}
+    {% if project.maps %}
+      {% include morphvq-maps.html %}
+    {% elsif fig %}
       {% assign thumb = '/assets/images/figures/' | append: fig.file %}
       {% assign full = thumb %}
       {% if fig.full %}{% assign full = '/assets/images/projects/' | append: fig.full %}{% endif %}
