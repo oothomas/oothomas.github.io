@@ -3,14 +3,15 @@
     <div class="split">
       <div class="question">
         <p class="label warm">Proposed knee MRI study</p>
-        <h2 id="knee-title">What does an average miss?</h2>
-        <p>Two knees can have the same <a href="https://pubmed.ncbi.nlm.nih.gov/25278063/">osteoarthritis grade</a> and lose cartilage at different rates. Can the shape of the underlying bone help explain that difference?</p>
-        <p>Imagine two thighbones with the same average curvature in one region. One curves evenly. The other flattens in one spot and curves more sharply in another. The average hides <em>where</em> they differ.</p>
-        <p>We plan to test whether these local differences improve forecasts of cartilage thinning over two years on the inner, weight-bearing side of the knee.</p>
+        <h2 id="knee-title">Can femur shape help forecast cartilage loss?</h2>
+        <p>Two knees with the same <a href="https://pubmed.ncbi.nlm.nih.gov/25278063/">osteoarthritis grade</a> can lose cartilage at different rates. Researchers have used <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9220338/">regional averages of bone curvature</a> on MRI to predict cartilage volume loss. But the same average can hide a flat spot in one area and a sharper bend in another.</p>
+        <p>I developed <a href="#morphvq">morphVQ</a> to quantify shape differences across whole bone surfaces using functional maps to identify corresponding regions. In our <a href="#cuboid">DISCO-AE study of primate cuboids</a>, we learned shape variables that let us reconstruct each bone in 3D and see which regions vary together.</p>
+        <p>We would adapt these methods to the femur (thighbone), training a mesh autoencoder to reconstruct the entire surface visible on a knee MRI. Can the shape variables from a single scan predict <strong>cartilage thinning over two years</strong> more accurately than regional curvature averages?</p>
+        <p>More accurate forecasts could help researchers identify people at risk of rapid cartilage loss for trials of new osteoarthritis treatments.</p>
       </div>
       <figure aria-labelledby="plot-title">
         <div class="chart">
-          <div class="figure-head" id="plot-title"><span>Local curvature</span><span>Illustration</span></div>
+          <div class="figure-head"><span id="plot-title">What does an average miss?</span><span>Illustration</span></div>
           {% for series in (1..2) %}
             {% if forloop.first %}
               {% assign values = "1.0 1.0 1.0 1.0 1.0" | split: " " %}
@@ -21,31 +22,31 @@
             {% endif %}
             <div class="series{% unless forloop.first %} variable{% endunless %}">
               <div class="key"><strong>{{ label }}</strong><span>Mean 1.0</span></div>
-              <div class="bars" aria-label="Curvature across five equal areas is {{ values | join: ', ' }}" role="img">
+              <div class="bars" aria-label="Curvature across five equal sections is {{ values | join: ', ' }}" role="img">
                 {% for value in values %}<span style="--v:{{ value }}"><b>{{ value }}</b></span>{% endfor %}
               </div>
             </div>
           {% endfor %}
           <div class="vary" hidden>
-            <label for="shift">Change local variation</label>
+            <label for="shift">Change local curvature</label>
             <input type="range" id="shift" min="0" max="8" step="1" value="6" aria-describedby="explain">
           </div>
         </div>
-        <figcaption id="explain">Each bar represents an equal area of the same region. As one area flattens, another curves more. Both averages stay at 1.0. The values are illustrative, in arbitrary units.</figcaption>
+        <figcaption id="explain">Each curve has five equal-length sections. As one section flattens, another bends more sharply. The average stays at 1.0, hiding <em>where</em> the two shapes differ. Values are illustrative, in arbitrary units.</figcaption>
       </figure>
     </div>
     <details id="design">
       <summary>How we would test the forecast</summary>
       <div class="split">
         <div>
-          <h3>Compare two models</h3>
-          <p>We would use functional maps to match points across the thighbone surfaces visible on knee MRI scans from the Osteoarthritis Initiative. A mesh autoencoder would learn features that reconstruct those surfaces.</p>
-          <p>Both models would use baseline cartilage thickness and disease grade. One would add <a href="https://pubmed.ncbi.nlm.nih.gov/35740270/">regional curvature averages</a>. The other would add the learned shape features.</p>
+          <h3>Compare two forecasts</h3>
+          <p>We have linked femur surfaces from the Osteoarthritis Initiative to automated measurements of cartilage thickness at baseline and 24 months. We would use functional maps to match regions across femurs before training the autoencoder on baseline scans.</p>
+          <p>Both forecasting models would include baseline cartilage thickness and osteoarthritis grade. One would use the average curvature of each region. The other would use the shape variables learned from the full surface.</p>
         </div>
         <div>
           <h3>Check against expert measurements</h3>
-          <p>We would test both forecasts on the same people, all held out of training. Experts’ measurements of cartilage thinning over 24 months in the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5495918/">central weight-bearing area of the medial femoral condyle</a> would serve as the reference.</p>
-          <p>We plan to share the analysis code and a worked example. If the forecasts improve, a later study could test whether they help trials recruit people likely to lose cartilage faster.</p>
+          <p>We would measure cartilage thinning in the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5495918/">central weight-bearing region of the medial femoral condyle</a>, on the inner side of the knee. We would set aside the same participants for testing both models. For each person, we would compare both forecasts with expert measurements of cartilage thinning over 24 months.</p>
+          <p>We plan to share the comparison in a preprint and release reproducible analysis code with a worked example.</p>
         </div>
       </div>
     </details>
