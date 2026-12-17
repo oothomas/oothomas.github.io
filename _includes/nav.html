@@ -1,33 +1,17 @@
-<style>
-/* Nav buttons (kept from your version) */
-.nav-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 20px;
-  background-color: #2a63a4;
-  color: #fff;
-  border-radius: 8px;
-  text-decoration: none;
-  font-size: 18px;
-  font-weight: 600;
-  white-space: nowrap;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-.nav-button:hover {
-  background-color: #1d4f8c;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-}
-</style>
-
-<nav style="display:flex;flex-wrap:wrap;justify-content:center;gap:15px;margin:20px 0;background:#f5f5f5;padding:10px;border-radius:8px;">
-  <a href="/" class="nav-button">Home</a>
-  <a href="/#publications" class="nav-button">Publications</a>
-  <a href="/#experience" class="nav-button">Experience</a>
-  <a href="/#projects" class="nav-button">Projects</a>
-  <a href="/#skills-and-expertise" class="nav-button">Skills and Expertise</a>
-  <a href="/#cv" class="nav-button">CV.</a>
-  <a href="/about/" class="nav-button">About Me</a>
-</nav>
+{% assign home = '/' | relative_url %}
+{% if page.home %}{% assign home = '' %}{% endif %}
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="{{ home }}#top">
+      <img src="{{ '/assets/images/contours.svg' | relative_url }}" width="41" height="43" alt="">
+      {{ site.title }}
+    </a>
+    <nav aria-label="Main">
+      <a href="{{ home }}#projects">Research</a>
+      <a href="{{ home }}#software">Software</a>
+      <a href="{{ home }}#publications">Publications</a>
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+    </nav>
+    <a class="button outline" aria-label="Curriculum vitae (PDF)" href="{{ site.cv | relative_url }}">CV <span aria-hidden="true">↗</span></a>
+  </div>
+</header>

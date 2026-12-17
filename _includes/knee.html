@@ -1,0 +1,53 @@
+<section class="study" id="knee" aria-labelledby="knee-title">
+  <div class="wrap">
+    <div class="split">
+      <div class="question">
+        <p class="label warm">Proposed knee MRI study</p>
+        <h2 id="knee-title">What does an average miss?</h2>
+        <p>Two knees can have the same <a href="https://pubmed.ncbi.nlm.nih.gov/25278063/">osteoarthritis grade</a> and lose cartilage at different rates. Can the shape of the underlying bone help explain that difference?</p>
+        <p>Imagine two thighbones with the same average curvature in one region. One curves evenly. The other flattens in one spot and curves more sharply in another. The average hides <em>where</em> they differ.</p>
+        <p>We plan to test whether these local differences improve forecasts of cartilage thinning over two years on the inner, weight-bearing side of the knee.</p>
+      </div>
+      <figure aria-labelledby="plot-title">
+        <div class="chart">
+          <div class="figure-head" id="plot-title"><span>Local curvature</span><span>Illustration</span></div>
+          {% for series in (1..2) %}
+            {% if forloop.first %}
+              {% assign values = "1.0 1.0 1.0 1.0 1.0" | split: " " %}
+              {% assign label = "Even curvature" %}
+            {% else %}
+              {% assign values = "1.0 0.4 1.0 1.6 1.0" | split: " " %}
+              {% assign label = "Variable curvature" %}
+            {% endif %}
+            <div class="series{% unless forloop.first %} variable{% endunless %}">
+              <div class="key"><strong>{{ label }}</strong><span>Mean 1.0</span></div>
+              <div class="bars" aria-label="Curvature across five equal areas is {{ values | join: ', ' }}" role="img">
+                {% for value in values %}<span style="--v:{{ value }}"><b>{{ value }}</b></span>{% endfor %}
+              </div>
+            </div>
+          {% endfor %}
+          <div class="vary" hidden>
+            <label for="shift">Change local variation</label>
+            <input type="range" id="shift" min="0" max="8" step="1" value="6" aria-describedby="explain">
+          </div>
+        </div>
+        <figcaption id="explain">Each bar represents an equal area of the same region. As one area flattens, another curves more. Both averages stay at 1.0. The values are illustrative, in arbitrary units.</figcaption>
+      </figure>
+    </div>
+    <details id="design">
+      <summary>How we would test the forecast</summary>
+      <div class="split">
+        <div>
+          <h3>Compare two models</h3>
+          <p>We would use functional maps to match points across the thighbone surfaces visible on knee MRI scans from the Osteoarthritis Initiative. A mesh autoencoder would learn features that reconstruct those surfaces.</p>
+          <p>Both models would use baseline cartilage thickness and disease grade. One would add <a href="https://pubmed.ncbi.nlm.nih.gov/35740270/">regional curvature averages</a>. The other would add the learned shape features.</p>
+        </div>
+        <div>
+          <h3>Check against expert measurements</h3>
+          <p>We would test both forecasts on the same people, all held out of training. Experts’ measurements of cartilage thinning over 24 months in the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5495918/">central weight-bearing area of the medial femoral condyle</a> would serve as the reference.</p>
+          <p>We plan to share the analysis code and a worked example. If the forecasts improve, a later study could test whether they help trials recruit people likely to lose cartilage faster.</p>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>

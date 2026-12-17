@@ -1,0 +1,23 @@
+<figure class="model" id="model">
+  <div class="sheet">
+    <div class="figure-head">
+      <span>Primate midfoot bone</span>
+      <span>DISCO-AE</span>
+    </div>
+    <div class="frame">
+      <img id="minus" src="{{ '/assets/images/cuboid/pc-neg7.png' | relative_url }}" width="861" height="482" alt="At minus 0.7 standard deviations the upper right edge of the cuboid projects outward and the lower right recedes." hidden>
+      <img id="mean" src="{{ '/assets/images/cuboid/pc-mean.png' | relative_url }}" width="861" height="482" alt="The model’s mean cuboid shape. The whole surface is neutral." hidden>
+      <img id="plus" src="{{ '/assets/images/cuboid/pc-pos7.png' | relative_url }}" width="861" height="482" alt="At plus 0.7 standard deviations the upper right edge of the cuboid recedes and the lower right projects outward." fetchpriority="high">
+    </div>
+    <div class="compare" hidden>
+      <span>Shape axis 1</span>
+      <div class="switch" role="group" aria-label="Compare shapes along the first principal component">
+        <button type="button" aria-pressed="false" aria-controls="minus" aria-label="Minus 0.7 standard deviations">−0.7 SD</button>
+        <button type="button" aria-pressed="false" aria-controls="mean">Mean</button>
+        <button type="button" aria-pressed="true" aria-controls="plus" aria-label="Plus 0.7 standard deviations">+0.7 SD</button>
+      </div>
+    </div>
+  </div>
+  <figcaption>Preliminary cuboid model. Relative to the mean, <strong class="blue">blue</strong> marks inward shifts and <strong class="orange">orange</strong> marks outward shifts. <a href="{{ site.viewer }}">Open 3D viewer <span aria-hidden="true">↗</span></a></figcaption>
+  <span class="sr" aria-live="polite" id="shape-description"></span>
+</figure>

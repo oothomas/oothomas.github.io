@@ -1,0 +1,45 @@
+# The project summaries refer to these records by key. Keep citation details here.
+photogrammetry:
+  status: Peer-reviewed
+  year: 2025
+  authors: "Thomas, O. O., Zhang, C., & Maga, A. M."
+  title: "SlicerMorph photogrammetry: An open-source photogrammetry workflow for reconstructing 3D models"
+  journal: Biology Open
+  location: 14(8), bio062126
+  doi: 10.1242/bio.062126
+  full_text: https://pmc.ncbi.nlm.nih.gov/articles/PMC12421799/
+
+mandible:
+  status: Peer-reviewed
+  year: 2025
+  authors: "Thomas, O. O., & Maga, A. M."
+  title: "Leveraging descriptor learning and functional map-based shape matching for automated anatomical landmarking in mouse mandibles"
+  journal: Journal of Anatomy
+  location: 246(5), 829–845
+  doi: 10.1111/joa.14196
+  full_text: https://pmc.ncbi.nlm.nih.gov/articles/PMC11996707/
+
+morphvq:
+  status: Peer-reviewed
+  year: 2023
+  authors: "Thomas, O. O., Shen, H., Raaum, R. L., Harcourt-Smith, W. E. H., Polk, J. D., & Hasegawa-Johnson, M."
+  title: "Automated morphological phenotyping using learned shape descriptors and functional maps: A novel approach to geometric morphometrics"
+  journal: PLOS Computational Biology
+  location: 19(1), e1009061
+  doi: 10.1371/journal.pcbi.1009061
+
+microtia:
+  status: Under review
+  year: 2026
+  authors: "Modi, R. N., Thomas, O. O., Feng, S. J., Bauer, T., Bly, R. A., Sie, K. C. Y., & Maga, A. M."
+  title: "Smartphone Video Photogrammetry Validation for Three-Dimensional Imaging of Typical and Reconstructed Ears in Patients with Microtia"
+  journal: Facial Plastic Surgery & Aesthetic Medicine
+
+embryo:
+  status: Preprint
+  year: 2025
+  authors: "Thomas, O. O., Roston, R., Shen, H., & Maga, A. M."
+  title: "Trustworthy detection of exencephaly in high-throughput micro-CT embryo screens with focal-loss transformers"
+  journal: bioRxiv
+  doi: 10.1101/2025.08.12.669840
+  full_text: https://www.biorxiv.org/content/10.1101/2025.08.12.669840v1

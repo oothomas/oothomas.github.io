@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% capture title %}{% if page.home %}{{ site.title }} | Computational anatomy &amp; machine learning{% else %}{{ page.title | escape }} | {{ site.title }}{% endif %}{% endcapture %}
+  {% assign summary = page.description | default: site.description | escape %}
+  {% assign canonical = page.url | replace: 'index.html', '' | absolute_url %}
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ summary }}">
+  <meta name="author" content="{{ site.author.name }}">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="{{ canonical }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:description" content="{{ summary }}">
+  <meta property="og:image" content="{{ '/assets/images/cuboid/pc-pos7.png' | absolute_url }}">
+  <meta property="og:image:alt" content="Model of a primate cuboid showing inward and outward changes in the surface.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/contours.svg' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  {% if page.home %}<script defer src="{{ '/assets/js/figures.js' | relative_url }}"></script>{% endif %}
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  {% include nav.html %}
+  <main id="main" tabindex="-1">
+    {{ content }}
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="signature" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <nav aria-label="Contact">{% include contact.html %}</nav>
+      <a class="up" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

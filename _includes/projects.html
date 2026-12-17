@@ -1,33 +1,48 @@
-<!-- _includes/projects.html -->
-<div class="projects-grid">
-{% for proj in site.data.projects %}
-  <article class="project-card">
-    <h3 class="project-title">{{ proj.title }}</h3>
-
-    <div class="project-thumbs">
-      {% assign gallery_id = 'proj-' | append: forloop.index %}
-      {% for img in proj.images %}
-        <a href="{{ img.full | relative_url }}"
-           class="glightbox"
-           data-gallery="{{ gallery_id }}"
-           data-title="{{ img.caption | escape }}">
-          <figure class="thumb">
-            <img src="{{ img.thumb | relative_url }}" alt="{{ img.alt | default: img.caption }}">
-            <figcaption class="thumb-caption">{{ img.caption }}</figcaption>
-          </figure>
-        </a>
-      {% endfor %}
-    </div>
-
-    <div class="project-body">
-      <div class="project-desc">{{ proj.description | markdownify }}</div>
-
-      <div class="project-links">
-        {% if proj.paper_url %}<a class="btn-sm" href="{{ proj.paper_url }}" target="_blank" rel="noopener">Publication</a>{% endif %}
-        {% if proj.repo_url  %}<a class="btn-sm" href="{{ proj.repo_url  }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
-        {% if proj.demo_url  %}<a class="btn-sm" href="{{ proj.demo_url  }}" target="_blank" rel="noopener">Demo</a>{% endif %}
+{% assign projects = site.data.projects | where: 'section', include.section %}
+{% for project in projects %}
+  {% assign paper = site.data.publications[project.paper] %}
+  {% assign fig = project.figure %}
+  <article class="project" id="{{ project.id }}">
+    <div class="description">
+      {% if paper %}
+        <p class="label{% if paper.status == 'Preprint' %} warm{% endif %}">{{ paper.journal | escape }}{% if paper.status == 'Preprint' %} preprint{% endif %}, {{ paper.year }}</p>
+      {% else %}
+        <p class="label warm">{{ project.status }}</p>
+      {% endif %}
+      <h3>{{ project.title }}</h3>
+      <p>{{ project.text }}</p>
+      {% if project.validation %}<p>{{ project.validation }}</p>{% endif %}
+      {% if project.id == "cuboid" %}
+        <details>
+          <summary>How we matched the surfaces</summary>
+          <p>Building on <a href="https://doi.org/10.1109/3DV62453.2024.00158">DISCO-AE by Hahner and colleagues</a>, we used anatomical anchors and functional maps to match regions across specimens. The autoencoder learned to reconstruct the surfaces. Each axis in the viewer shows a principal component of the learned shape features. We’re still evaluating the approach.</p>
+        </details>
+      {% endif %}
+      <div class="links">
+        {% if paper.doi %}<a href="{% if paper.full_text %}{{ paper.full_text }}{% else %}https://doi.org/{{ paper.doi }}{% endif %}">Read the {% if paper.status == 'Preprint' %}preprint{% else %}paper{% endif %}</a>{% endif %}
+        {% if project.id == 'cuboid' %}
+          <a href="{{ site.viewer }}">Explore in 3D</a>
+          <a href="{{ site.viewer_source }}">Methods &amp; limitations</a>
+        {% endif %}
+        {% for link in project.links %}
+          {% assign start = link[1] | slice: 0 %}
+          <a href="{% if start == '/' %}{{ link[1] | relative_url }}{% else %}{{ link[1] }}{% endif %}">{{ link[0] }}</a>
+        {% endfor %}
       </div>
     </div>
+    {% if fig %}
+      {% assign thumb = '/assets/images/figures/' | append: fig.file %}
+      {% assign full = thumb %}
+      {% if fig.full %}{% assign full = '/assets/images/projects/' | append: fig.full %}{% endif %}
+      <a class="plate" href="{{ full | relative_url }}" data-caption="{{ fig.caption | escape }}" aria-label="Enlarge figure for {{ project.title | escape }}">
+        <img width="{{ fig.width }}" height="{{ fig.height }}" src="{{ thumb | relative_url }}" alt="{{ fig.alt | escape }}" loading="lazy">
+        <span class="zoom" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
+      </a>
+    {% elsif project.id == 'cuboid' %}
+      <a class="comparison" href="#model" aria-label="Compare the model positions at the top of the page">
+        <span><img src="{{ '/assets/images/cuboid/pc-neg7.png' | relative_url }}" alt="Cuboid, upper right edge protruding" width="861" height="482" loading="lazy">−0.7 SD</span>
+        <span><img src="{{ '/assets/images/cuboid/pc-pos7.png' | relative_url }}" alt="Cuboid, lower right edge protruding" width="861" height="482" loading="lazy">+0.7 SD</span>
+      </a>
+    {% endif %}
   </article>
 {% endfor %}
-</div>

@@ -1,0 +1,60 @@
+---
+layout: default
+home: true
+---
+<div class="wrap hero split">
+  <div class="intro">
+    <p class="label">Postdoctoral Fellow, Data Science Lab</p>
+    <a class="institution" href="{{ site.lab }}">Fred Hutch Cancer Center</a>
+    <h1>What can the shape of a bone tell us?</h1>
+    <p class="lead">I build open tools that use machine learning to compare 3D bone surfaces. Can the shape of the thighbone on a single knee MRI help forecast cartilage loss over the next two years?</p>
+    <div class="actions">
+      <a class="button" href="#projects">Research <span aria-hidden="true">↓</span></a>
+      <a href="#knee">Knee MRI study</a>
+      <a href="mailto:{{ site.author.email }}"><span>Email<span class="optional"> me</span></span></a>
+    </div>
+  </div>
+  {% include cuboid.html %}
+</div>
+
+<section class="wrap section" aria-labelledby="projects">
+  <div class="heading">
+    <h2 id="projects">Selected research</h2>
+    <a href="#publications">All publications <span aria-hidden="true">↓</span></a>
+  </div>
+  {% include projects.html section="research" %}
+</section>
+
+{% include knee.html %}
+
+<section class="wrap section" aria-labelledby="software">
+  <div class="heading">
+    <h2 id="software">Software &amp; teaching</h2>
+    <a href="{{ site.author.github }}">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+  {% include projects.html section="software" %}
+  {% include tools.html %}
+</section>
+
+{% include publications.html %}
+
+<section class="wrap bio" aria-labelledby="about">
+  <img src="{{ '/assets/images/figures/profile.webp' | relative_url }}" alt="Oshane O. Thomas" width="808" height="1497" loading="lazy">
+  <div>
+    <p class="label">Seattle, Washington</p>
+    <h2 id="about">About me</h2>
+    <p id="experience">I trained in biological anthropology at the University of Illinois Urbana-Champaign, where I studied how primates move. After a postdoc at Seattle Children’s Research Institute and the Imageomics Institute, I joined the Data Science Lab at Fred Hutch Cancer Center in November 2025.</p>
+    <p>I’d like to hear from people interested in measuring anatomy, testing imaging methods or building open research software.</p>
+    <div class="actions" id="cv">
+      <a class="button" href="mailto:{{ site.author.email }}">Email me <span aria-hidden="true">↗</span></a>
+      <a href="{{ '/about/' | relative_url }}">Experience &amp; skills</a>
+      <a href="{{ site.cv | relative_url }}">CV (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<dialog id="figure-dialog" aria-labelledby="figure-caption">
+  <div class="dialog-top"><span class="label">Research figure</span><form method="dialog"><button autofocus>Close <span aria-hidden="true">×</span></button></form></div>
+  <img id="enlarged" alt="">
+  <p id="figure-caption"></p>
+</dialog>

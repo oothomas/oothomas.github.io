@@ -1,0 +1,75 @@
+---
+layout: default
+title: About
+permalink: /about/
+description: "Oshane O. Thomas is a postdoctoral fellow at Fred Hutch Cancer Center working on computational anatomy, biomedical imaging and reproducible data analysis."
+---
+<div class="wrap">
+  <div class="bio profile">
+    <img src="{{ '/assets/images/figures/profile.webp' | relative_url }}" width="808" height="1497" alt="Oshane O. Thomas">
+    <div>
+      <p class="label">About me</p>
+      <h1>Oshane O. Thomas, PhD</h1>
+      <p class="lead">How much can the bones in a primate’s foot tell us about how it moves? That question brought me to computational anatomy.</p>
+      <p>During my PhD in biological anthropology, I wanted to compare parts of bones where even an expert would struggle to pick out the same point twice. I began working on methods that match entire surfaces. Today I use machine learning to measure differences in 3D scans and test how closely those measurements agree with expert annotations and reference scans.</p>
+      <p>I’m a postdoctoral fellow in the <a href="{{ site.lab }}">Data Science Lab at Fred Hutch Cancer Center</a> in Seattle. There I study patterns in single-cell data and develop open teaching materials for biomedical researchers.</p>
+      <div class="actions">
+        <a class="button" href="mailto:{{ site.author.email }}">Email me <span aria-hidden="true">↗</span></a>
+        <a href="{{ site.cv | relative_url }}">CV (PDF)</a>
+        <a href="{{ site.author.github }}">GitHub</a>
+        <a href="{{ site.author.orcid }}">ORCID</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="timeline" aria-labelledby="experience">
+    <h2 id="experience">Experience</h2>
+    <div>
+      <article>
+        <p class="label">Nov 2025 – present</p>
+        <h3>Fred Hutch Cancer Center</h3>
+        <p class="role">Postdoctoral Fellow, Data Science Lab</p>
+        <p>I use CoGAPS to identify patterns of immune gene expression during dengue infection. I develop reproducible genomics workflows and teaching materials for AnVIL and <a href="{{ '/' | relative_url }}#skills-and-expertise">Biomedical Open Case Studies</a>.</p>
+      </article>
+      <article>
+        <p class="label">Sep 2023 – Oct 2025</p>
+        <h3>Seattle Children’s Research Institute &amp; the Imageomics Institute</h3>
+        <p class="role">Postdoctoral Fellow, Center for Developmental Biology and Regenerative Medicine</p>
+        <p>I worked on <a href="{{ '/' | relative_url }}#mandible">automatic landmark placement</a> and tools for reconstructing 3D surfaces. I also led monthly 3D Slicer office hours for researchers working with anatomical scans.</p>
+      </article>
+      <article>
+        <p class="label">2016 – 2023</p>
+        <h3>University of Illinois Urbana-Champaign</h3>
+        <p class="role">Research assistantships in anthropology and engineering</p>
+        <p>I studied variation in the primate midfoot and built software for comparing skeletal traits. In the Speech Technology Group I adapted machine learning methods to study patterns in human gait.</p>
+        <p>I mentored three undergraduate researchers. As an instructor and teaching assistant, I taught Introduction to Human Origins to more than 150 students.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="timeline" aria-labelledby="education">
+    <h2 id="education">Education</h2>
+    <div>
+      <article>
+        <p class="label">2015 – 2023</p>
+        <h3>PhD in Biological Anthropology</h3>
+        <p>University of Illinois Urbana-Champaign</p>
+        <p>My dissertation examined the evolution of foot shape and how machine learning can help study anatomy and behavior.</p>
+      </article>
+      <article>
+        <p class="label">2011 – 2015</p>
+        <h3>BSc in Anthropology, Biology and Chemistry</h3>
+        <p>Lehman College, City University of New York</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="timeline" aria-labelledby="methods">
+    <h2 id="methods">Methods &amp; tools</h2>
+    <div>
+      <p>I use Python and PyTorch for <a href="{{ '/' | relative_url }}#cuboid">mesh autoencoders</a>, functional maps and biomedical image analysis. I work with 3D Slicer and VTK to process anatomical scans and reconstruct surfaces.</p>
+      <p>For <a href="{{ '/' | relative_url }}#skills-and-expertise">single-cell analysis</a> I use R, CoGAPS and Slurm. I use Git and Docker to help other researchers rerun the analyses.</p>
+      <div class="links"><a href="{{ '/' | relative_url }}#projects">Selected research</a><a href="{{ '/' | relative_url }}#software">Software &amp; teaching</a><a href="{{ site.cv | relative_url }}">Full CV (PDF)</a></div>
+    </div>
+  </section>
+</div>

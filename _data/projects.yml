@@ -1,164 +1,76 @@
-- title: "Trustworthy Exencephaly Detection with Focal‑Loss Transformers"
-  description: |
-    IMPC/KOMP‑style whole‑embryo iodine‑contrast micro‑CT (diceCT) screens search for lethal malformations across knockout lines—but positives are rare (~10%), 
-    a recipe for brittle classifiers and noisy saliency. We built an imbalance‑aware transformer that pairs focal loss with capacity control and seed ensembling, 
-    and we evaluated explanation quality—not just ROC. On 253 E15.5 volumes (24 exencephaly), all 15 models achieved 0.996 ± 0.002 accuracy; focal loss cut saliency 
-    entropy by up to 1.5 bits and doubled cross‑seed Dice, focusing attribution on the malformed cranial vault.
+- id: morphvq
+  section: research
+  paper: morphvq
+  title: Measuring shape across an entire bone
+  text: >-
+    I developed morphVQ to quantify shape variation across the entire 3D surface of a bone without requiring researchers to select landmarks by hand. We used it to compare 33 mouse upper arm bones, including the smooth shafts where few landmarks stand out. We also mapped shape differences in primate foot bones.
+  figure:
+    file: mouse-humeri.png
+    width: 600
+    height: 490
+    alt: Two pairs of mouse upper arm bones with corresponding regions in matching colors, before and after refinement.
+    caption: "Each column shows a pair of mouse humeri. Matching colors show corresponding regions before refinement (top) and after (bottom). Black marks indicate gaps in coverage. Thomas et al. (2023), PLOS Computational Biology, Figure 5, CC BY."
+  links:
+    - [Compare two bones, /assets/docs/projects/correspondence_and_landmarks.html]
+    - [Figure 5, https://doi.org/10.1371/journal.pcbi.1009061.g005]
+    - [Code, https://github.com/oothomas/morphVQ]
+    - [Data, https://doi.org/10.5061/dryad.bvq83bkcr]
 
-    This urns attribution/saliency from impressionistic heatmaps into anatomy‑specific, reproducible evidence—without voxel labels—using only atlas 
-    registration and standard preprocessing.
+- id: cuboid
+  section: research
+  status: Manuscript in preparation
+  title: How does a primate foot bone vary?
+  text: >-
+    We adapted DISCO-AE, a mesh autoencoder, to reconstruct the cuboid, a bone in the midfoot. I built a viewer to show which parts of the surface change together. Watch the lower right edge as you switch between shapes. Could similar detail help us forecast cartilage loss in the knee?
+  links:
+    - [Knee MRI study, "#knee"]
 
-    Our approach delivers trustworthy, high‑throughput phenotyping for large mouse genetics programs, triaging defects with near‑perfect sensitivity and 
-    reproducible explanations. The recipe generalizes to other malformations and cohorts, offering a practical template for interpretable 3D classification 
-    under severe class imbalance.
-    
-  # Optional quick-link buttons (show as buttons if present)
-  paper_url: "https://www.biorxiv.org/content/10.1101/2025.08.12.669840v1"
-  repo_url:  "https://github.com/oothomas/M3T_Classifer"
-  #demo_url:  "https://github.com/oothomas/M3T_Classifer"   # optional
+- id: mandible
+  section: research
+  paper: mandible
+  title: Automating landmark placement on mouse jaws
+  text: >-
+    How can we locate the same anatomical landmarks on hundreds of jaws without marking each one by hand? We used functional maps to compare the geometry of 3D jaw surfaces and find corresponding regions. These maps let our model transfer an expert’s landmarks from reference jaws to new specimens.
+  validation: >-
+    I helped design the study, prepared the data and trained the model on 322 mouse half-jaws. We checked its predictions against expert annotations on 103 more.
+  figure:
+    file: autolandmarkfm-landmarks.webp
+    full: autolandmarkfm-landmarks-full.png
+    width: 808
+    height: 623
+    alt: A mouse lower jaw with blue expert landmarks, green functional map predictions and red MALPACA predictions.
+    caption: "The insets show distances between the expert’s landmarks (blue) and those estimated by functional maps (green) and MALPACA (red)."
+  links:
+    - [Landmarking code, https://github.com/oothomas/SSC-MorphVQ]
 
-  # Optional full citation string (shown under buttons)
-  publication: "Thomas, O. O., Roston, R., Shen, H., & Maga, A. M. (2025). Trustworthy detection of exencephaly in high‑throughput micro‑CT embryo screens with focal‑loss transformers. *bioRxiv*. https://doi.org/10.1101/2025.08.12.669840"
+- id: embryo
+  section: research
+  paper: embryo
+  title: Do models highlight the same anatomy each time?
+  text: >-
+    Of 253 mouse embryo micro-CT scans, 24 showed exencephaly, a neural tube defect. I tested a training method called focal loss that gives difficult examples more weight. Across runs, the model highlighted the affected part of the skull more consistently.
+  figure:
+    file: exencephaly-saliency.webp
+    full: exencephaly-saliency-full.png
+    width: 808
+    height: 463
+    alt: Axial and sagittal scans of mouse embryos with and without exencephaly, with model attribution maps overlaid.
+    caption: "The colored overlays show which regions influenced the model’s predictions. The columns compare embryos with and without exencephaly."
+  links:
+    - [Analysis code, https://github.com/oothomas/M3T_Classifer]
 
-  images:
-    - thumb: "assets/images/projects/exencephaly-pipeline-thumb.png"
-      full:  "assets/images/projects/exencephaly-pipeline-full.png"
-      caption: "Pipeline schematic: class‑balanced sampling, focal‑loss fine‑tuning, capacity control, and seed‑ensemble Integrated Gradients registered to an atlas for stable, localized explanations."
-      alt: "Functional-map pipeline diagram"  # optional
-    - thumb: "assets/images/projects/exencephaly-saliency-thumb.png"
-      full:  "assets/images/projects/exencephaly-saliency-full.png"
-      caption: "Ensemble‑averaged attribution maps highlight the malformed cranial vault in positive and negative cases and suppress off‑target signal; focal loss lowers saliency entropy and boosts cross‑seed Dice/Jaccard."
-
-- title: "Decoding Shape Diversity: An Autoencoder-Based Morphospace for Comprehensive Biological Shape Analysis"
-  description: |
-    We build an interactive morphospace for whole‑surface anatomy. Using morphVQ functional‑map correspondences (landmark‑free, no shared mesh), 
-    we train a DISCO‑AE mesh autoencoder to learn a smooth latent space that decodes to valid surfaces. Moving along an axis warps a template and 
-    paints local deformation fields, showing which regions expand, contract, or bend—and why groups differ.
-
-    Unlike PCA on sparse landmarks, this covers every vertex, is stable across mesh resolutions, and yields anatomy‑faithful, continuous trajectories 
-    with PCA‑like interpretability.
-
-    This enables cohort‑scale, interpretable exploration for comparative anatomy, preclinical phenotyping, and device design; supports QC, 
-    hypothesis generation, and downstream analysis (exportable meshes/fields). Built to plug into SlicerMorph for reproducible, large‑dataset workflows.
-
-    DISCO-AE Citation: S. Hahner, S. Attaiki, J. Garcke and M. Ovsjanikov, “Unsupervised Representation Learning for Diverse Deformable Shape Collections,” 2024 International Conference on 3D Vision (3DV), Davos, Switzerland, 2024, pp. 1594–1604, doi: 10.1109/3DV62453.2024.00158.
-    
-  # Optional quick-link buttons (show as buttons if present)
-  #paper_url: "https://www.biorxiv.org/content/10.1101/2025.08.12.669840v1"
-  #repo_url:  "https://github.com/oothomas/M3T_Classifer"
-  demo_url:  "https://oothomas.github.io/assets/docs/projects/interactive_morphospace.html"   # optional
-
-  # Optional full citation string (shown under buttons)
-  publication: "NA"
-
-  images:
-    - thumb: "assets/images/projects/morphvq3-recAcc-thumb.png"
-      full:  "assets/images/projects/morphvq3-recAcc-full.png"
-      caption: "Example of an original surface (A1, B1) and its DISCO-AE reconstruction with corresponding error map (A2, B2). The error map is scaled in mm, with warmer colors indicating higher vertex-level deviations. Most of the surface exhibits exceptionally low reconstruction errors, demonstrating the model’s capacity to preserve both large-scale geometry and subtle morphological details."
-      #alt: "Functional-map pipeline diagram"  # optional
-    - thumb: "assets/images/projects/morphvq3-shapediff-thumb.png"
-      full:  "assets/images/projects/morphvq3-shapediff-full.png"
-      caption: "Template warped mandible along the first five principal components of the latent space. Each PC is extended beyond the natural range of variation to better illustrate the shape differences on each PC. Red shading on the mandible surfaces highlights regions that deviate more strongly from the mean shape at zero."
-
-
-- title: "SlicerMorph Photogrammetry: SAM‑NodeODM Pipeline for High‑Fidelity 3D Specimens"
-  description: |
-    This project delivers a fully open, end‑to‑end photogrammetry workflow inside 3D Slicer that
-    integrates automatic image masking via the Segment Anything Model (SAM) with surface reconstruction
-    using OpenDroneMap’s NodeODM, wrapped in a user‑friendly Slicer extension. The module unifies image
-    import, batch/single‑image masking, optional scaling via ArUco/GCPs, reconstruction, and direct model
-    import for morphometric analysis.
-
-    Goals were twofold: streamline background removal and improve geometric accuracy, especially around
-    delicate cranial structures. Using 14 mountain‑beaver skulls with micro‑CT as reference, the updated
-    workflow lowered mean surface distance and RMSE by ~10–15% across specimens versus our prior open‑source
-    pipeline, while Hausdorff changed little—evidence that gains were global rather than driven by a few
-    outliers. Qualitatively, thin elements (e.g., zygomatic arches, orbital rims) showed fewer breaks,
-    clogs, and smoothing artifacts. A Taguchi L16 design efficiently explored NodeODM parameters
-    (e.g., mesh‑octree‑depth, mesh‑size, feature/pc quality), yielding a reproducible configuration that
-    balances fidelity and runtime; all job configs are saved as JSON for auditability.
-
-    Findings: (1) Automated SAM masking markedly reduces manual cleanup and operator bias;
-    (2) tuned NodeODM reconstruction produces smoother, more anatomically faithful meshes; and
-    (3) the one‑ecosystem approach (mask → reconstruct → analyze) accelerates research hand‑offs to
-    SlicerMorph morphometrics. Broader impact spans natural‑history collections, ecology/evolution studies,
-    teaching/outreach, and large‑cohort digitization where cost, licensing, and throughput matter. Cloud‑ready
-    deployment (MorphoCloud) supports GPU‑accelerated processing without local DevOps overhead.
-  # Optional quick-link buttons (show as buttons if present)
-  paper_url: "https://doi.org/10.1242/bio.062126"
-  repo_url:  "https://github.com/SlicerMorph/SlicerPhotogrammetry"
-  #demo_url:  "https://github.com/SlicerMorph/SlicerPhotogrammetry"   # optional
-
-  # Optional full citation string (shown under buttons)
-  publication: "Thomas, O. O., Zhang, C., & Maga, A. M. (2025). SlicerMorph photogrammetry: An open‑source photogrammetry workflow for reconstructing 3D models. *Biology Open, 14*, bio062126. https://doi.org/10.1242/bio.062126"
-
-  images:
-    - thumb: "assets/images/projects/slicerphotogrammetry-ui-thumb.png"
-      full:  "assets/images/projects/slicerphotogrammetry-ui-full.png"
-      caption: "Workflow & UI: SAM-based batch masking and NodeODM reconstruction inside 3D Slicer, with the reconstructed textured skull imported directly for analysis."
-      alt: "Functional-map pipeline diagram"  # optional
-    - thumb: "assets/images/projects/slicerphotogrammetry-compare-thumb.png"
-      full:  "assets/images/projects/slicerphotogrammetry-compare-full.png"
-      caption: "Side‑by‑side reconstructions with deviation heatmaps versus micro‑CT; the updated pipeline reduces artifacts around thin structures (e.g., zygomatic arches) and lowers mean/RMSE errors."
-
-- title: "Spatially & Spectrally Consistent morphVQ: Functional‑Map Landmarking for Mouse Mandibles"
-  description: |
-    Manual landmarking slows morphometrics and bakes in bias. This paper delivers an automated, unsupervised pipeline that learns dense 
-    correspondences across mandibles and then reads off canonical landmarks, eliminating rigid pre‑alignment. 
-    
-    Using orientation‑preserving complex functional maps, DiffusionNet descriptors, and spatial/spectral cycle‑consistency, 
-    the model places landmarks with accuracy competitive with MALPACA while running faster and robust on small training sets. 
-    Validation spans 425 hemi‑mandibles from micro‑CT.
-    
-    Landmarks encode a hypothesis; changing that hypothesis usually means re‑annotating everything. 
-    Here, once correspondences are learned, you can regenerate any landmark set—classical or custom—without relabeling, turning landmarking into a query rather than a 
-    bottleneck.
-    This enables scalable morphometrics for evo‑devo genetics, QTL mapping, and phenome‑wide screens, 
-    and translates to dental/orthopedic planning and preclinical pipelines where fast, consistent, anatomy‑aware points are essential.
-
-  # Optional quick-link buttons (show as buttons if present)
-  paper_url: "https://onlinelibrary.wiley.com/doi/10.1111/joa.14196"
-  repo_url:  "https://github.com/oothomas/SSC-MorphVQ"
-  #demo_url:  "https://oothomas.github.io/assets/docs/projects/interactive_morphospace.html"   # optional
-
-  # Optional full citation string (shown under buttons)
-  publication: "Thomas, O. O., & Maga, A. M. (2025). Leveraging descriptor learning and functional map‑based shape matching for automated anatomical landmarking in mouse mandibles. *Journal of Anatomy, 246*, 829–845. https://doi.org/10.1111/joa.14196"
-
-  images:
-    - thumb: "assets/images/projects/autolandmarkfm-arch-thumb.png"
-      full:  "assets/images/projects/autolandmarkfm-arch-full.png"
-      caption: "Network and training scheme: DiffusionNet descriptor learning, main and complex functional map branches, and cycle‑consistency enforcing near‑bijective correspondences for landmark transfer."
-      alt: "Functional-map pipeline diagram"  # optional
-    - thumb: "assets/images/projects/autolandmarkfm-landmarks-thumb.png"
-      full:  "assets/images/projects/autolandmarkfm-landmarks-full.png"
-      caption: "FMAP's estimates (green) closely align with both MALPACA's (red) and the ground truth (blue), with deviations within expected human error. The model effectively estimates landmarks on 3D anatomical structures, advancing morphometric analysis by integrating geometry processing and deep-learning techniques."
-
-- title: "morphVQ: Functional-Map Morphometrics for Automated Phenotyping"
-  description: |
-    Most 3D shape analysis still relies on experts clicking landmarks—slow, biased, and blind to much of the surface. morphVQ replaces that with an automated 
-    pipeline that learns dense correspondences across whole meshes and summarizes shape as surface‑wide expansions, 
-    contractions, and angle changes—compact, interpretable descriptors.
-    
-    It scales unbiased quantification to large cohorts. On primate bones, morphVQ matched landmark 
-    pipelines while capturing more detail and running faster. It also projects “where the differences are” back onto the surface for review.
-
-    Beyond comparative anatomy, teams in medical imaging, preclinical phenotyping, surgical planning, and device design 
-    can trade manual clicks for reproducible, full‑surface metrics. For ML teams, it showcases geometric deep learning for 
-    correspondence learning and interpretable features.
-
-  # Optional quick-link buttons (show as buttons if present)
-  paper_url: "https://doi.org/10.1371/journal.pcbi.1009061"
-  repo_url:  "https://github.com/oothomas/morphVQ"
-  demo_url:  "https://oothomas.github.io/assets/docs/projects/correspondence_and_landmarks.html"   # optional
-
-  # Optional full citation string (shown under buttons)
-  publication: "Thomas, O. O., Shen, H., Raaum, R. L., Harcourt-Smith, W. E. H., Polk, J. D., & Hasegawa-Johnson, M. (2023). Automated morphological phenotyping using learned shape descriptors and functional maps: A novel approach to geometric morphometrics. *PLOS Computational Biology, 19*(1), e1009061. https://doi.org/10.1371/journal.pcbi.1009061"
-
-  images:
-    - thumb: "assets/images/projects/morphvq-pipeline-thumb.png"
-      full:  "assets/images/projects/morphvq-pipeline-full.png"
-      caption: "Pipeline overview: manual GM vs. auto3DGM vs. morphVQ with learned descriptors, functional maps, Consistent ZoomOut, and LSSDs (area‑based & conformal)."
-      alt: "Functional-map pipeline diagram"  # optional
-    - thumb: "assets/images/projects/morphvq-distinctiveness-thumb.png"
-      full:  "assets/images/projects/morphvq-distinctiveness-full.png"
-      caption: "LSSD‑derived distinctiveness maps highlighting surface regions that most separate biological groups; warmer colors indicate stronger discriminative signal."
+- id: photogrammetry
+  section: software
+  paper: photogrammetry
+  title: Building 3D models from photographs
+  text: >-
+    I developed SlicerPhotogrammetry to turn photographs into 3D surfaces inside 3D Slicer. We compared two workflows on 14 mountain beaver skulls, using micro-CT scans as the reference. Our updated workflow reduced mean surface error by about 10–15%.
+  figure:
+    file: slicerphotogrammetry-compare.webp
+    full: slicerphotogrammetry-compare-full.png
+    width: 808
+    height: 470
+    alt: Three views of skulls reconstructed by two photogrammetry workflows, showing deviations from the micro-CT reference.
+    caption: "Each pair compares the earlier workflow with the updated workflow. Red and blue mark deviations from the reference surface in opposite directions."
+  links:
+    - [Get SlicerPhotogrammetry, https://github.com/SlicerMorph/SlicerPhotogrammetry]

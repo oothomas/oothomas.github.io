@@ -1,0 +1,34 @@
+<section class="wrap publications" aria-labelledby="publications">
+  <div class="rail">
+    <h2 id="publications">Publications</h2>
+    <a href="{{ site.author.orcid }}">ORCID <span aria-hidden="true">↗</span></a>
+  </div>
+  <div>
+    {% assign groups = 'Peer-reviewed|Under review|Preprint' | split: '|' %}
+    {% for group in groups %}
+    <h3 class="label{% unless forloop.first %} warm{% endunless %}">{{ group }}{% if forloop.first %} articles{% endif %}</h3>
+    <ul>
+      {% for record in site.data.publications %}
+        {% assign paper = record[1] %}
+        {% if paper.status == group %}
+        <li id="paper-{{ record[0] }}">
+          <time datetime="{{ paper.year }}">{{ paper.year }}</time>
+          <div>
+            {% if paper.doi %}
+              <a class="paper" href="https://doi.org/{{ paper.doi }}">{{ paper.title | escape }}</a>
+            {% else %}
+              <span class="paper">{{ paper.title | escape }}</span>
+            {% endif %}
+            <p>{{ paper.authors | escape | replace: 'Thomas, O. O.', '<strong>Thomas, O. O.</strong>' }}
+              <em>{{ paper.journal | escape }}</em>{% if paper.location %}, {{ paper.location }}{% endif %}.
+              {% if paper.full_text %}<a class="text-link" href="{{ paper.full_text }}">Full text</a>{% endif %}
+            </p>
+          </div>
+        </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+    {% endfor %}
+    <p class="note">The <a href="#cuboid">cuboid study</a> is in preparation. My <a href="{{ site.cv | relative_url }}">CV (PDF)</a> also lists manuscripts in progress and conference presentations.</p>
+  </div>
+</section>
