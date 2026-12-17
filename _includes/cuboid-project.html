@@ -1,0 +1,25 @@
+<article class="project cuboid-study" id="cuboid" aria-labelledby="cuboid-title">
+  <div class="description">
+    <p class="label warm">{{ project.status }}</p>
+    <h3 id="cuboid-title">{{ project.title }}</h3>
+    <p>{{ project.text }}</p>
+    {% for paragraph in project.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+    <details class="cuboid-method">
+      <summary>How we match bone surfaces</summary>
+      <p>{{ project.matching }}</p>
+    </details>
+    <div class="links">
+      <a href="{{ site.viewer }}">Explore the morphospace in 3D <span aria-hidden="true">↗</span></a>
+      <a href="{{ site.viewer_source }}">Methods &amp; limitations</a>
+      <a href="#knee">Proposed knee MRI study</a>
+    </div>
+  </div>
+  <div class="cuboid-example">
+    {% include cuboid-demo.html %}
+    <details>
+      <summary>What does this axis show?</summary>
+      <p>We use principal component analysis (PCA) to identify patterns in the latent coordinates. In the 3D viewer, each slider varies one component and holds the others at their mean.</p>
+      <p>Compare the upper and lower edges at the mean and one standard deviation (SD) on either side. Relating a pattern to size or locomotion requires a separate statistical analysis.</p>
+    </details>
+  </div>
+</article>

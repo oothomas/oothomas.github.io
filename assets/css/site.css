@@ -107,7 +107,7 @@ nav, .masthead .wrap, .brand, .actions, .button, .links, .heading, .compare, .fi
 }
 .research-intro .detail { font-size: clamp(1.04rem, 1.27vw, 1.135rem); line-height: 1.56 }
 .hero.research-intro .actions { margin-top: 1.23rem }
-.sheet, .chart, .comparison { background: var(--wash); border: 1px solid #d8e4e5; border-radius: .6rem }
+.sheet, .chart { background: var(--wash); border: 1px solid #d8e4e5; border-radius: .6rem }
 .figure-head { flex-wrap: wrap; gap: .3rem; font-size: .7rem; letter-spacing: .075em; color: #284e58 }
 .sheet .figure-head { padding: 1.18rem 1.32rem 0 }
 .frame { position: relative; margin-block: -.25rem 0 }
@@ -148,15 +148,31 @@ figcaption a { font-weight: 600; white-space: nowrap }
 .project + .project, .tools, .publications, .timeline, .bio:not(.profile) { border-top: 1px solid var(--line) }
 .project:last-child { padding-bottom: var(--section) }
 .project .description { max-width: 40rem }
-.plate, .comparison { display: flex; position: relative; align-items: center; justify-content: center; width: 100% }
+.plate { display: flex; position: relative; align-items: center; justify-content: center; width: 100% }
 .plate { cursor: zoom-in; min-height: 8rem }
 .plate img { max-height: 15.4rem; width: 100%; object-fit: contain }
 .zoom { background: white; color: var(--teal); border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; position: absolute; right: 0; bottom: -.56rem; width: 44px; height: 44px; box-shadow: 0 2px 5px #12333312 }
 .plate:hover .zoom { background: var(--teal); color: white }
-.comparison { font: 550 .85rem var(--mono); padding: 1.08rem .8rem 1.46rem; text-align: center; text-decoration: none }
-.comparison:hover { border-color: var(--teal) }
-.comparison span { width: 50% }
-.comparison img { height: auto; width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: .45rem }
+.cuboid-maps { width: min(100%, 23rem); justify-self: center }
+.map-example + .map-example { margin-top: 1.2rem }
+.map-example .label { display: flex; align-items: center; gap: .9rem; margin-bottom: .75rem }
+.map-example .label::before, .map-example .label::after { content: ""; height: 1px; background: var(--line); flex: 1 }
+.map-example .plate img, .map-taxa { width: 84% }
+.map-taxa { margin: .3rem auto 0; color: var(--ink); font: 1.08rem/1.25 var(--serif) }
+.map-example .zoom { width: 2.2rem; height: 2.2rem; bottom: -1.2rem }
+.map-example .zoom svg { width: 1.16rem }
+.cuboid-maps figcaption { margin-top: 1rem; padding-top: .88rem; border-top: 1px solid var(--line); text-wrap: pretty }
+/* Keep the decoded example next to the research question. */
+.project.cuboid-study { grid-template-columns: 1.55fr 1fr; column-gap: 6%; row-gap: .28rem; padding-block: 2.1rem }
+.cuboid-example { width: 100%; max-width: 30rem; justify-self: center }
+.cuboid-study summary { padding-block: .5rem }
+.cuboid-demo { width: 100%; margin-top: .2rem }
+.cuboid-demo .frame { aspect-ratio: 1.33; display: grid; place-items: center }
+.cuboid-demo .frame img { height: 100%; object-fit: contain; position: absolute; inset: 0; clip-path: inset(6% 14%) }
+.cuboid-demo .sheet .figure-head { gap: .4rem; font-size: clamp(.6rem, 1.1vw, .72rem) }
+.cuboid-demo .frame { margin-block: .6rem 0 }
+.cuboid-demo .switch { width: 100%; flex-wrap: wrap }
+.cuboid-demo .switch button { flex: 1; font-family: inherit; font-size: .91rem }
 summary { font-size: 1rem; color: var(--teal); font-weight: 550; padding-block: .65rem }
 summary:hover { text-decoration: underline; text-underline-offset: .18em }
 summary::marker { color: var(--teal) }
@@ -269,7 +285,11 @@ footer :focus-visible { outline-color: #f8b985 }
   .switch button { min-width: 4.24rem; font-size: .8rem }
   .project { gap: 1.24rem; padding-block: 2.3rem }
   .project:first-of-type { padding-top: 1.48rem }
-  .plate, .comparison { max-width: 24rem; justify-self: center }
+  .plate { max-width: 24rem; justify-self: center }
+  .project.cuboid-study { grid-template-columns: minmax(0, 1fr); row-gap: 1rem }
+  .cuboid-demo { max-width: 30rem; justify-self: center }
+  .cuboid-demo .frame { aspect-ratio: 1.35 }
+  .cuboid-demo .sheet .figure-head { font-size: clamp(.57rem, 2.7vw, .7rem) }
   .study { scroll-margin-top: 0 }
   .question h2 { max-width: none }
   .vary { flex-wrap: nowrap }
@@ -344,12 +364,3 @@ footer :focus-visible { outline-color: #f8b985 }
   h1, h2, h3 { break-after: avoid }
   .chart, .sheet { print-color-adjust: exact }
 }
-/* Show panel C, row I of both published figures. Open each for all comparisons. */
-.cuboid-maps { width: min(100%, 23rem); justify-self: center }
-.map-heading { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); margin-bottom: .5rem; font-size: .93rem }
-.map-heading a { display: inline-flex; align-items: center; min-height: 44px }
-.cuboid-maps .plate + .map-heading { margin-top: 1.1rem }
-.map-pair { display: block; position: relative; overflow: hidden; width: 85%; aspect-ratio: 2 }
-.map-pair img { position: absolute; max-width: none; max-height: none; width: 390.625%; top: -71.875%; left: -196.09375% }
-.cuboid-maps .plate:last-of-type img { left: -195.3125% }
-.cuboid-maps figcaption { margin-top: 1.2rem }

@@ -1,15 +1,16 @@
-// All three views come from the same camera and the same trained model.
-const model = document.querySelector('.model');
-const choices = model.querySelectorAll('.switch button');
-model.querySelector('.compare').hidden = false;
-choices.forEach(button => {
-  button.addEventListener('click', () => {
-    choices.forEach(choice => {
-      const selected = choice === button;
-      const image = document.getElementById(choice.getAttribute('aria-controls'));
-      choice.setAttribute('aria-pressed', String(selected));
-      image.hidden = !selected;
-      if (selected) model.querySelector('#shape-description').textContent = image.alt;
+// Each cuboid comparison has independent controls and a static fallback.
+document.querySelectorAll('.model, .cuboid-demo').forEach(model => {
+  const choices = model.querySelectorAll('.switch button');
+  model.querySelector('.compare').hidden = false;
+  choices.forEach(button => {
+    button.addEventListener('click', () => {
+      choices.forEach(choice => {
+        const selected = choice === button;
+        const image = document.getElementById(choice.getAttribute('aria-controls'));
+        choice.setAttribute('aria-pressed', String(selected));
+        image.hidden = !selected;
+        if (selected) model.querySelector('[aria-live]').textContent = image.alt;
+      });
     });
   });
 });

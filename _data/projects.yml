@@ -16,14 +16,14 @@
   maps:
     - label: Surface area
       number: 8
-      full: morphvq-distinctiveness-full.png
+      file: morphvq-pan-homo-area.png
       alt: In both cuboids, the area map highlights the upper edge and a small patch at the lower tip.
-      caption: The darkest regions show where local surface area varies most between groups.
+      caption: Surface area varies most along the upper edge and at the lower tip of these Pan (left) and Homo (right) cuboids.
     - label: Surface angles
       number: 9
-      full: morphvq-conformal-full.png
+      file: morphvq-pan-homo-angles.png
       alt: The angle map highlights the upper edge of each cuboid, with less emphasis on the lower tip.
-      caption: The darkest regions show where angles along the surface vary most between groups.
+      caption: The angle map highlights the upper edge of the Pan (left) and Homo (right) cuboids.
   links:
     - [Compare bones, /assets/docs/projects/correspondence_and_landmarks.html]
     - [Code, https://github.com/oothomas/morphVQ]
@@ -32,11 +32,18 @@
 - id: cuboid
   section: research
   status: Manuscript in preparation
-  title: How does a primate foot bone vary?
+  title: From shape variables to 3D anatomy
   text: >-
-    We adapted DISCO-AE, a mesh autoencoder, to reconstruct the cuboid, a bone in the midfoot. I built a viewer to show which parts of the surface change together. Watch the lower right edge as you switch between shapes. Could similar detail help us forecast cartilage loss in the knee?
-  links:
-    - [Knee MRI study, "#knee"]
+    With morphVQ, I could quantify differences across entire bone surfaces and plot each specimen’s shape as a point in a <em>morphospace</em>. What I couldn’t easily do was move through that space and see the bone at each step.
+  paragraphs:
+    - >-
+      To make that possible, we adapted <strong><a href="https://doi.org/10.1109/3DV62453.2024.00158">DISCO-AE</a></strong>, a mesh autoencoder. Its encoder represents each primate cuboid’s surface as a set of coordinates in a new morphospace. These coordinates form the bone’s <em>latent representation</em>. The decoder turns them back into a 3D surface.
+    - >-
+      We can use those same coordinates as <strong>shape variables</strong> in a regression. Suppose we want to know how cuboid shape varies with size. The coordinates predicted for progressively larger bones trace a path through the morphospace. Decoding points along that path would let us see, for instance, whether larger cuboids have proportionally broader joint surfaces.
+    - >-
+      With data on locomotion, we could ask how cuboid shape varies with the time primates spend climbing while accounting for size and shared ancestry.
+  matching: >-
+    We use anatomical landmarks to guide functional maps between bone surfaces, establishing corresponding regions across specimens before learning the morphospace.
 
 - id: mandible
   section: research

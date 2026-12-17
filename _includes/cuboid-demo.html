@@ -1,0 +1,19 @@
+<figure class="cuboid-demo">
+  <div class="sheet">
+    <div class="figure-head"><span>Primate cuboid</span><span>Shape axis 2 · PC2</span></div>
+    <div class="frame">
+      <img id="pc2-minus" src="{{ '/assets/images/cuboid/pc2-minus.png' | relative_url }}" width="928" height="640" loading="lazy" alt="At minus one standard deviation, the top edge curves inward and the lower edge projects outward relative to the mean." hidden>
+      <img id="pc2-mean" src="{{ '/assets/images/cuboid/pc2-mean.png' | relative_url }}" width="928" height="640" loading="lazy" alt="Cuboid decoded at the mean. A shallow ridge runs across the lower half of the surface." hidden>
+      <img id="pc2-plus" src="{{ '/assets/images/cuboid/pc2-plus.png' | relative_url }}" width="928" height="640" loading="lazy" alt="At plus one standard deviation, the top edge projects outward and the lower edge curves inward relative to the mean.">
+    </div>
+    <div class="compare" hidden>
+      <div class="switch" role="group" aria-label="Compare decoded cuboids along the second principal component">
+        <button type="button" aria-pressed="false" aria-controls="pc2-minus" aria-label="Minus one standard deviation">−1 SD</button>
+        <button type="button" aria-pressed="false" aria-controls="pc2-mean">Mean</button>
+        <button type="button" aria-pressed="true" aria-controls="pc2-plus" aria-label="Plus one standard deviation">+1 SD</button>
+      </div>
+    </div>
+  </div>
+  <figcaption>I built the viewer to explore patterns of shape variation. Here you can compare three positions along the second principal component (PC2). Relative to the mean shape, <strong class="blue">blue</strong> marks inward shifts and <strong class="orange">orange</strong> marks outward shifts.</figcaption>
+  <span class="sr" aria-live="polite"></span>
+</figure>

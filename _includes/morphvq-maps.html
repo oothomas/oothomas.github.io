@@ -1,17 +1,16 @@
 <figure class="cuboid-maps">
   {% for map in project.maps %}
-    <div class="map-heading">
-      <span class="label">{{ map.label }}</span>
-      <a href="https://doi.org/{{ paper.doi }}.g00{{ map.number }}">Figure {{ map.number }}</a>
+    {% assign example = '/assets/images/figures/' | append: map.file | relative_url %}
+    <div class="map-example">
+      <div class="label">{{ map.label }}</div>
+      <a class="plate" href="{{ example }}"
+         aria-label="Enlarge {{ map.label | downcase }} comparison of Pan (left) and Homo (right) cuboids"
+         data-caption="{{ map.caption | escape }} Detail from Thomas et al. (2023), PLOS Computational Biology, Figure {{ map.number }}, column C, row I (CC BY).">
+        <img src="{{ example }}" width="960" height="492" alt="{{ map.alt | escape }}" loading="lazy">
+        <span class="zoom" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
+      </a>
+      <div class="map-taxa" style="display:grid; grid-template-columns:1fr 1fr; text-align:center" aria-hidden="true"><i>Pan</i> <i>Homo</i></div>
     </div>
-    <a class="plate" href="{{ '/assets/images/projects/' | append: map.full | relative_url }}"
-       data-caption="{{ map.caption }} The preview shows column C, row I, comparing Pan and Homo. Thomas et al. (2023), PLOS Computational Biology, Figure {{ map.number }}, CC BY."
-       aria-label="Enlarge the full {{ map.label | downcase }} comparison">
-      <span class="map-pair">
-        <img src="{{ '/assets/images/figures/morphvq-fig' | append: map.number | append: '.jpg' | relative_url }}" alt="{{ map.alt | escape }}" loading="lazy">
-      </span>
-      <span class="zoom" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
-    </a>
   {% endfor %}
-  <figcaption>Cuboids from <i>Pan</i> (left) and <i>Homo</i> (right). Darker regions show greater variation. Notice how the lower tip stands out in the area map.</figcaption>
+  <figcaption>Darker regions show greater variation between groups. The lower tips of both cuboids stand out more clearly in the area map.</figcaption>
 </figure>
