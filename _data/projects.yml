@@ -30,16 +30,16 @@
   paper: mandible
   title: Automating landmark placement on mouse jaws
   text: >-
-    How can we locate the same anatomical landmarks on hundreds of jaws without marking each one by hand? We used functional maps to compare the geometry of 3D jaw surfaces and find corresponding regions. These maps let our model transfer an expert’s landmarks from reference jaws to new specimens.
+    How can we locate the same anatomical landmarks on hundreds of jaws without marking each one by hand? We updated morphVQ to enforce spatial and spectral cycle consistency as it learned functional maps between 3D jaw surfaces. This helped us obtain accurate point-to-point correspondences without using landmark labels during training. We then used those correspondences to transfer an expert’s 13 landmarks from reference jaws to new specimens.
   validation: >-
-    I helped design the study, prepared the data and trained the model on 322 mouse half-jaws. We checked its predictions against expert annotations on 103 more.
+    I helped design the study, prepared the data and trained the model on 322 mouse half-jaws. We evaluated landmark placement against expert annotations on 103 additional half-jaws held out of training.
   figure:
     file: autolandmarkfm-landmarks.webp
     full: autolandmarkfm-landmarks-full.png
     width: 808
     height: 623
-    alt: A mouse lower jaw with blue expert landmarks, green functional map predictions and red MALPACA predictions.
-    caption: "The insets show distances between the expert’s landmarks (blue) and those estimated by functional maps (green) and MALPACA (red)."
+    alt: A mouse lower jaw with expert landmarks in blue, landmarks transferred using morphVQ correspondences in green and MALPACA estimates in red.
+    caption: "The insets compare the expert’s landmarks (blue) with landmarks we transferred using morphVQ’s point-to-point correspondences (green) and estimates from MALPACA (red)."
   links:
     - [Landmarking code, https://github.com/oothomas/SSC-MorphVQ]
 
