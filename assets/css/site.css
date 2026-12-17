@@ -89,6 +89,24 @@ nav, .masthead .wrap, .brand, .actions, .button, .links, .heading, .compare, .fi
 .hero { padding-block: clamp(2.6rem, 4.6vw, 4rem); border-bottom: 1px solid var(--line) }
 .institution { display: inline-block; margin-top: .19rem }
 .hero h1 { margin: 1.34rem 0 1.38rem; text-wrap: initial }
+.hero.research-intro { padding-block: clamp(2.25rem, 3.7vw, 3.3rem) }
+.research-intro .overview {
+  margin-top: .88rem;
+  font-size: clamp(1.08rem, 1.38vw, 1.22rem);
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.research-intro .focus { display: flex; align-items: center; gap: 1rem; margin-top: 1.55rem }
+.research-intro .focus::after { content: ""; height: 1px; background: var(--line); flex: 1 }
+.hero.research-intro h1 {
+  margin: .78rem 0 .94rem;
+  font-size: clamp(2.5rem, 3.75vw, 3.38rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.research-intro .detail { font-size: clamp(1.04rem, 1.27vw, 1.135rem); line-height: 1.56 }
+.hero.research-intro .actions { margin-top: 1.23rem }
 .sheet, .chart, .comparison { background: var(--wash); border: 1px solid #d8e4e5; border-radius: .6rem }
 .figure-head { flex-wrap: wrap; gap: .3rem; font-size: .7rem; letter-spacing: .075em; color: #284e58 }
 .sheet .figure-head { padding: 1.18rem 1.32rem 0 }
@@ -242,6 +260,11 @@ footer :focus-visible { outline-color: #f8b985 }
   .hero h1 { font-size: clamp(2.8rem, 8.5vw, 3.8rem); margin-block: 1.05rem }
   .hero .model { width: 100%; max-width: 34rem; justify-self: center }
   .hero .actions { margin-top: 1.3rem; column-gap: 1.2rem }
+  .hero.research-intro { padding-block: 1.8rem 2.5rem; gap: 1.75rem }
+  .research-intro .overview { font-size: 1.07rem }
+  .research-intro .focus { margin-top: 1.28rem }
+  .hero.research-intro h1 { font-size: clamp(2.04rem, 8.85vw, 3.45rem) }
+  .hero.research-intro .actions { margin-top: 1.1rem }
   .compare { font-size: .92rem }
   .switch button { min-width: 4.24rem; font-size: .8rem }
   .project { gap: 1.24rem; padding-block: 2.3rem }
